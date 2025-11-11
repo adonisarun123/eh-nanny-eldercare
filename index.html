@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzyHelpers - Complete Strategic Overview | All Business Models</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0066cc;
+            --secondary: #00a86b;
+            --accent: #ff6b35;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --text: #333;
+            --border: #dee2e6;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--light);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        header .subtitle {
+            font-size: 1.5em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .header-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .badge-large {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        nav {
+            background: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0;
+        }
+        
+        nav a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+        
+        nav a:hover, nav a.active {
+            background: var(--primary);
+        }
+        
+        /* Main Content */
+        main {
+            background: white;
+            margin: 40px auto;
+            padding: 60px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        section {
+            margin-bottom: 60px;
+            scroll-margin-top: 60px;
+        }
+        
+        h2 {
+            color: var(--primary);
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            font-size: 1.8em;
+            margin: 30px 0 20px 0;
+        }
+        
+        h4 {
+            color: var(--text);
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card h3 {
+            color: white;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+        
+        .card-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        .card-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        /* Comparison Tables */
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .model-card {
+            border: 3px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .model-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .model-card.recommended {
+            border-color: var(--success);
+            border-width: 4px;
+        }
+        
+        .model-header {
+            padding: 25px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.4em;
+            text-align: center;
+        }
+        
+        .model-header.vc-original {
+            background: linear-gradient(135deg, #6c757d, #495057);
+        }
+        
+        .model-header.vc-enhanced {
+            background: linear-gradient(135deg, var(--primary), #0052a3);
+        }
+        
+        .model-header.bootstrap {
+            background: linear-gradient(135deg, var(--success), #218838);
+        }
+        
+        .model-body {
+            padding: 25px;
+            background: white;
+        }
+        
+        .model-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .model-metric:last-child {
+            border-bottom: none;
+        }
+        
+        .metric-label {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .metric-value {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .metric-value.positive {
+            color: var(--success);
+        }
+        
+        .metric-value.negative {
+            color: var(--danger);
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #e9ecef;
+        }
+        
+        /* Highlight Boxes */
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #d1e7dd;
+            border-left: 4px solid var(--success);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box {
+            background: #cfe2ff;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .danger-box {
+            background: #f8d7da;
+            border-left: 4px solid var(--danger);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin: 20px 0 20px 30px;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            padding: 20px 20px 20px 40px;
+            background: var(--light);
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+        }
+        
+        .timeline-item h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        
+        /* Decision Tree */
+        .decision-tree {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+        
+        .decision-node {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .decision-node.success {
+            border-left-color: var(--success);
+        }
+        
+        .decision-node.warning {
+            border-left-color: var(--warning);
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+        }
+        
+        .badge.success {
+            background: var(--success);
+        }
+        
+        .badge.warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .badge.danger {
+            background: var(--danger);
+        }
+        
+        .badge.info {
+            background: var(--primary);
+        }
+        
+        /* Progress Bars */
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 30px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--success), var(--secondary));
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: width 1s ease;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        
+        footer p {
+            margin: 10px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            main {
+                padding: 30px 20px;
+                margin: 20px 10px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            nav {
+                display: none;
+            }
+            main {
+                box-shadow: none;
+                margin: 0;
+            }
+            .card, .model-card {
+                break-inside: avoid;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-success {
+            color: var(--success);
+        }
+        
+        .text-danger {
+            color: var(--danger);
+        }
+        
+        .text-primary {
+            color: var(--primary);
+        }
+        
+        .mt-30 {
+            margin-top: 30px;
+        }
+        
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        
+        .font-large {
+            font-size: 1.2em;
+        }
+        
+        .font-xlarge {
+            font-size: 1.5em;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏠 EZYHELPERS</h1>
+        <div class="subtitle">Complete Strategic Overview</div>
+        <div class="subtitle" style="font-size: 1.2em; opacity: 0.9;">Premium Nanny & Elderly Care | Three Business Models</div>
+        <div class="header-badges">
+            <div class="badge-large">VC-Funded Path</div>
+            <div class="badge-large">Bootstrap Path</div>
+            <div class="badge-large">Hybrid Approach</div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#comparison">Model Comparison</a></li>
+            <li><a href="#bootstrap">Bootstrap Model</a></li>
+            <li><a href="#vc-enhanced">VC-Enhanced Model</a></li>
+            <li><a href="#decision-guide">Decision Guide</a></li>
+            <li><a href="#financials">Financial Projections</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#recommendation">Recommendation</a></li>
+        </ul>
+    </nav>
+    
+    <main class="container">
+        <!-- EXECUTIVE OVERVIEW -->
+        <section id="overview">
+            <h2>📋 Executive Overview</h2>
+            
+            <div class="success-box">
+                <h3 style="margin-top: 0; color: var(--success);">Three Paths to Building India's Most Trusted Home Care Brand</h3>
+                <p style="font-size: 1.1em;">This document presents three complete strategic models for EzyHelpers, each with different capital requirements, risk profiles, and growth trajectories. Choose the path that aligns with your goals, resources, and risk tolerance.</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📈 VC-Funded Growth</h3>
+                    <div class="card-value">₹1,701 Cr</div>
+                    <div class="card-label">Year 5 Revenue Target</div>
+                    <p style="margin-top: 15px; opacity: 0.9;">Raise ₹35-50 Cr seed funding, scale fast to IPO by 2030</p>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, var(--success), #218838);">
+                    <h3>💪 Bootstrap Path</h3>
+                    <div class="card-value">₹80-120 Cr</div>
+                    <div class="card-label">Year 5 Revenue Target</div>
+                    <p style="margin-top: 15px; opacity: 0.9;">Start with ₹25-50 lakh, profitable from Month 4</p>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, var(--warning), #e0a800);">
+                    <h3>🎯 Hybrid Approach</h3>
+                    <div class="card-value">Best of Both</div>
+                    <div class="card-label">Recommended Strategy</div>
+                    <p style="margin-top: 15px; opacity: 0.9;">Bootstrap first, then raise capital on your terms</p>
+                </div>
+            </div>
+            
+            <h3>Market Opportunity</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Market Segment</th>
+                        <th>Current Size</th>
+                        <th>2030 Projection</th>
+                        <th>CAGR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Elderly Care (India)</strong></td>
+                        <td>$10-15 Billion</td>
+                        <td>$30-50 Billion</td>
+                        <td>15-20%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nanny/Childcare (India)</strong></td>
+                        <td>$2-3 Billion</td>
+                        <td>$6-8 Billion</td>
+                        <td>12-15%</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>Bangalore TAM (Premium)</strong></td>
+                        <td>₹3,600-5,400 Cr</td>
+                        <td>₹9,500 Cr</td>
+                        <td>18%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Key Market Drivers</h3>
+            <div class="card-grid">
+                <div class="info-box">
+                    <h4>🧓 Demographics</h4>
+                    <ul style="margin-top: 10px;">
+                        <li>19,500 Indians turn 60 daily</li>
+                        <li>Senior population: 156.7M → 347M by 2050</li>
+                        <li>26.7% urban seniors live alone</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4>💰 Economic Factors</h4>
+                    <ul style="margin-top: 10px;">
+                        <li>Rising disposable incomes in metros</li>
+                        <li>Dual-income households growing 15% YoY</li>
+                        <li>Premium willingness-to-pay for reliability</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4>📜 Regulatory Support</h4>
+                    <ul style="margin-top: 10px;">
+                        <li>NITI Aayog Senior Care Reforms (2024)</li>
+                        <li>Code on Social Security 2020</li>
+                        <li>Focus on workforce formalization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- MODEL COMPARISON -->
+        <section id="comparison">
+            <h2>⚖️ Three Business Models - Side-by-Side Comparison</h2>
+            
+            <div class="comparison-table">
+                <!-- Original VC Model -->
+                <div class="model-card">
+                    <div class="model-header vc-original">
+                        Original VC Model
+                    </div>
+                    <div class="model-body">
+                        <div class="model-metric">
+                            <span class="metric-label">Starting Capital</span>
+                            <span class="metric-value">₹50-75 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 Revenue</span>
+                            <span class="metric-value">₹25 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 EBITDA</span>
+                            <span class="metric-value negative">-₹42 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 Margin</span>
+                            <span class="metric-value negative">-168%</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Runway</span>
+                            <span class="metric-value">14 months</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 5 Revenue</span>
+                            <span class="metric-value">₹1,701 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">IPO Valuation</span>
+                            <span class="metric-value">₹6,000-7,000 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Founder Equity</span>
+                            <span class="metric-value">40-45%</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Risk Level</span>
+                            <span class="metric-value negative">Very High</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced VC Model -->
+                <div class="model-card">
+                    <div class="model-header vc-enhanced">
+                        Enhanced VC Model
+                    </div>
+                    <div class="model-body">
+                        <div class="model-metric">
+                            <span class="metric-label">Starting Capital</span>
+                            <span class="metric-value positive">₹35-50 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 Revenue</span>
+                            <span class="metric-value positive">₹29.5 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 EBITDA</span>
+                            <span class="metric-value negative">-₹16 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 Margin</span>
+                            <span class="metric-value negative">-54%</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Runway</span>
+                            <span class="metric-value positive">31 months</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 5 Revenue</span>
+                            <span class="metric-value">₹1,200-1,701 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">IPO Valuation</span>
+                            <span class="metric-value">₹5,500-7,000 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Founder Equity</span>
+                            <span class="metric-value">40-45%</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Risk Level</span>
+                            <span class="metric-value">High</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bootstrap Model -->
+                <div class="model-card recommended">
+                    <div class="model-header bootstrap">
+                        Bootstrap Model ⭐ RECOMMENDED
+                    </div>
+                    <div class="model-body">
+                        <div class="model-metric">
+                            <span class="metric-label">Starting Capital</span>
+                            <span class="metric-value positive">₹25-50 lakh</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 Revenue</span>
+                            <span class="metric-value">₹3 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 EBITDA</span>
+                            <span class="metric-value positive">+₹50 lakh</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 1 Margin</span>
+                            <span class="metric-value positive">+17%</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Runway</span>
+                            <span class="metric-value positive">Infinite ♾️</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Year 5 Revenue</span>
+                            <span class="metric-value">₹80-120 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Business Value</span>
+                            <span class="metric-value">₹240-600 Cr</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Founder Equity</span>
+                            <span class="metric-value positive">100%</span>
+                        </div>
+                        <div class="model-metric">
+                            <span class="metric-label">Risk Level</span>
+                            <span class="metric-value positive">Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="mt-30">Expected Value Analysis</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Best Case Outcome</th>
+                        <th>Success Probability</th>
+                        <th>Expected Value</th>
+                        <th>Timeline to Liquidity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Original VC-Funded</strong></td>
+                        <td>₹2,400-3,150 Cr (40-45% of ₹7,000 Cr)</td>
+                        <td>10-15%</td>
+                        <td class="text-primary font-bold">₹240-450 Cr</td>
+                        <td>5-7 years (IPO + lockup)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Enhanced VC-Funded</strong></td>
+                        <td>₹2,200-3,150 Cr (40-45% of ₹5,500-7,000 Cr)</td>
+                        <td>15-20%</td>
+                        <td class="text-primary font-bold">₹330-630 Cr</td>
+                        <td>5-7 years (IPO + lockup)</td>
+                    </tr>
+                    <tr style="background: #d1e7dd;">
+                        <td><strong>Bootstrap</strong></td>
+                        <td>₹240-480 Cr (100% of business value)</td>
+                        <td>60-70%</td>
+                        <td class="text-success font-bold">₹168-336 Cr</td>
+                        <td>1 year (dividends), 3+ years (exit)</td>
+                    </tr>
+                    <tr style="background: #fff3cd;">
+                        <td><strong>Hybrid (Bootstrap → Raise)</strong></td>
+                        <td>₹640-1,275 Cr (80-85% of ₹800-1,500 Cr)</td>
+                        <td>50-60%</td>
+                        <td class="text-success font-bold">₹320-765 Cr</td>
+                        <td>2 years (dividends), 4-6 years (exit)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="success-box mt-30">
+                <h4 style="margin-top: 0;">💡 Key Insight: Bootstrap → Strategic Funding Has Highest Expected Value</h4>
+                <p>By bootstrapping for 2-3 years first, you:</p>
+                <ul>
+                    <li>✅ Validate the model with real profitability (not just investor belief)</li>
+                    <li>✅ Raise capital on YOUR terms with leverage (not desperation)</li>
+                    <li>✅ Get better valuation (₹100-150 Cr vs ₹150-200 Cr seed for same business)</li>
+                    <li>✅ Dilute less (15-20% vs 25-40% for same capital)</li>
+                    <li>✅ Keep optionality (can always raise, can't un-raise)</li>
+                    <li>✅ Have profitable fallback if VC market closes</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- BOOTSTRAP MODEL DETAILS -->
+        <section id="bootstrap">
+            <h2>💪 Bootstrap Model - Detailed Plan</h2>
+            
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: var(--primary);">Core Philosophy: Service-First, Platform-Later</h3>
+                <p style="font-size: 1.1em;">Don't build technology first. Start as a SERVICE BUSINESS that generates revenue from Day 1, then add technology with retained earnings.</p>
+            </div>
+            
+            <h3>Phase 1: Service-Based Launch (Month 0-6)</h3>
+            <div class="card-grid">
+                <div class="card" style="background: linear-gradient(135deg, #6c757d, #495057);">
+                    <h3>Placement Agency</h3>
+                    <div class="card-value">₹68,000</div>
+                    <div class="card-label">Year 1 Value per Placement</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>₹20K placement fee (one-time)</li>
+                        <li>₹4K/month management (12 months)</li>
+                        <li>Target: 10-15 placements in 6 months</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #0066cc, #0052a3);">
+                    <h3>Corporate Consulting</h3>
+                    <div class="card-value">₹6-10 lakh</div>
+                    <div class="card-label">Annual Contract Value</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>Employee eldercare benefits</li>
+                        <li>Monthly retainer model</li>
+                        <li>Target: 3-5 corporates in 6 months</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #28a745, #218838);">
+                    <h3>Training Business</h3>
+                    <div class="card-value">₹1-1.5 lakh</div>
+                    <div class="card-label">Profit per Batch</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>₹15K per trainee</li>
+                        <li>10-15 trainees per batch</li>
+                        <li>Target: 2-3 batches in 6 months</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>30-Day Launch Plan</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="border-left-color: var(--danger);">
+                    <h4>Week 1 (Days 1-7): Legal Setup & Market Research</h4>
+                    <ul>
+                        <li>Register Private Limited Company (₹15,000)</li>
+                        <li>Basic website using Webflow/WordPress (₹25,000)</li>
+                        <li>Create list of 100 Bangalore companies</li>
+                        <li>Identify HR/Benefits managers</li>
+                        <li><strong>Investment: ₹50,000</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--warning);">
+                    <h4>Week 2 (Days 8-14): Caregiver Pipeline + Sales Outreach</h4>
+                    <ul>
+                        <li>Contact vocational institutes (NISD, ITI)</li>
+                        <li>Post job listings on Naukri, Indeed (₹10,000)</li>
+                        <li>Create eldercare benefits proposal</li>
+                        <li>Send 20 cold emails to HR managers</li>
+                        <li>Book 5-7 meetings for Week 3</li>
+                        <li><strong>Investment: ₹15,000</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--primary);">
+                    <h4>Week 3 (Days 15-21): First Hiring + Sales Meetings</h4>
+                    <ul>
+                        <li>Interview 30-40 caregiver candidates</li>
+                        <li>Background checks on top 15 (₹22,500)</li>
+                        <li>Conduct 5-7 corporate sales meetings</li>
+                        <li>Hire Operations Manager (₹40,000/month)</li>
+                        <li><strong>Target: Sign 1 corporate contract</strong></li>
+                        <li><strong>Investment: ₹65,000</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--success);">
+                    <h4>Week 4 (Days 22-30): Training + First Placements</h4>
+                    <ul>
+                        <li>Conduct 5-day intensive training (₹25,000)</li>
+                        <li>Certify 10-12 caregivers</li>
+                        <li>Make 2-3 caregiver placements</li>
+                        <li><strong>First Revenue: ₹1,40,000 🎉</strong></li>
+                        <li><strong>Investment: ₹70,000</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="success-box">
+                <h4 style="margin-top: 0;">Month 1 Financial Summary</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 15px;">
+                    <div>
+                        <strong>Total Investment:</strong><br>
+                        <span class="font-xlarge text-danger">₹2,00,000</span>
+                    </div>
+                    <div>
+                        <strong>Revenue Generated:</strong><br>
+                        <span class="font-xlarge text-success">₹1,40,000</span>
+                    </div>
+                    <div>
+                        <strong>Net Cash Burn:</strong><br>
+                        <span class="font-xlarge text-primary">-₹60,000</span>
+                    </div>
+                    <div>
+                        <strong>Remaining Capital:</strong><br>
+                        <span class="font-xlarge text-success">₹24.4 lakh</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>5-Year Financial Projections (Bootstrap Path)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Revenue</th>
+                        <th>EBITDA</th>
+                        <th>Net Profit</th>
+                        <th>Margin</th>
+                        <th>Cash in Bank</th>
+                        <th>Team Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e7f3ff;">
+                        <td><strong>Year 1</strong></td>
+                        <td>₹3 Cr</td>
+                        <td>₹75 lakh</td>
+                        <td class="text-success font-bold">₹50 lakh</td>
+                        <td>17%</td>
+                        <td>₹75 lakh</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Year 2</strong></td>
+                        <td>₹12 Cr</td>
+                        <td>₹2.6 Cr</td>
+                        <td class="text-success font-bold">₹1.8 Cr</td>
+                        <td>15%</td>
+                        <td>₹2.6 Cr</td>
+                        <td>30</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Year 3</strong></td>
+                        <td>₹30 Cr</td>
+                        <td>₹6 Cr</td>
+                        <td class="text-success font-bold">₹4 Cr</td>
+                        <td>13%</td>
+                        <td>₹6.5 Cr</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Year 4</strong></td>
+                        <td>₹50 Cr</td>
+                        <td>₹11 Cr</td>
+                        <td class="text-success font-bold">₹7.5 Cr</td>
+                        <td>15%</td>
+                        <td>₹14 Cr</td>
+                        <td>100</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>Year 5</strong></td>
+                        <td>₹80 Cr</td>
+                        <td>₹18 Cr</td>
+                        <td class="text-success font-bold">₹12 Cr</td>
+                        <td>15%</td>
+                        <td>₹26 Cr</td>
+                        <td>150</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="highlight mt-30">
+                <h4 style="margin-top: 0;">🎯 Year 3 Decision Point: Continue Bootstrap or Raise Capital?</h4>
+                <p style="font-size: 1.05em;">By Year 3, you'll have:</p>
+                <ul>
+                    <li>✅ ₹30 Cr revenue, ₹4 Cr profit, ₹6.5 Cr cash</li>
+                    <li>✅ Proven business model with strong unit economics</li>
+                    <li>✅ 100% founder ownership</li>
+                    <li>✅ 3 cities operational</li>
+                </ul>
+                <p style="font-size: 1.05em; margin-top: 15px;"><strong>Three Options:</strong></p>
+                <ol>
+                    <li><strong>Option A:</strong> Continue bootstrapping → ₹240-480 Cr value by Year 5, 100% owned</li>
+                    <li><strong>Option B:</strong> Raise ₹20-30 Cr at ₹100-150 Cr valuation → ₹640-1,275 Cr value by Year 5-7, 80-85% owned</li>
+                    <li><strong>Option C:</strong> Remain profitable forever, no exit needed</li>
+                </ol>
+            </div>
+        </section>
+        
+        <!-- VC-ENHANCED MODEL DETAILS -->
+        <section id="vc-enhanced">
+            <h2>📈 VC-Enhanced Model - Detailed Plan</h2>
+            
+            <div class="info-box">
+                <h3 style="margin-top: 0; color: var(--primary);">Enhanced Profitability Strategy</h3>
+                <p style="font-size: 1.1em;">The enhanced model reduces Year 1 losses by 62% (from -₹42 Cr to -₹16 Cr) while increasing revenue by 18% through five key improvements.</p>
+            </div>
+            
+            <h3>Five Key Enhancements</h3>
+            
+            <div class="card-grid">
+                <div class="card" style="background: linear-gradient(135deg, #6c757d, #495057);">
+                    <h3>1. Hybrid Employment</h3>
+                    <div class="card-value">₹7-8 Cr</div>
+                    <div class="card-label">Year 1 Cost Savings</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>30% payroll (core team)</li>
+                        <li>70% gig-based (flex pool)</li>
+                        <li>Convert best performers</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #0066cc, #0052a3);">
+                    <h3>2. Multiple Revenue</h3>
+                    <div class="card-value">+₹4.5 Cr</div>
+                    <div class="card-label">Additional Year 1 Revenue</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>B2B contracts (₹9 Cr)</li>
+                        <li>Premium subscriptions (₹1.5 Cr)</li>
+                        <li>Training/Marketplace (₹1 Cr)</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #28a745, #218838);">
+                    <h3>3. Optimized CAC</h3>
+                    <div class="card-value">₹25,000</div>
+                    <div class="card-label">vs ₹40,000 Original</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>Referral-first strategy</li>
+                        <li>B2B channel sales (40%)</li>
+                        <li>Hyper-local organic</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #ffc107, #e0a800);">
+                    <h3>4. Asset-Light</h3>
+                    <div class="card-value">₹5-7 Cr</div>
+                    <div class="card-label">Year 1 Savings</div>
+                    <ul style="margin-top: 15px; opacity: 0.95; color: var(--dark);">
+                        <li>Co-working spaces</li>
+                        <li>Training partnerships</li>
+                        <li>MVP using low-code</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #ff6b35, #e05528);">
+                    <h3>5. Geographic Focus</h3>
+                    <div class="card-value">₹5-8 Cr</div>
+                    <div class="card-label">Year 1 Savings</div>
+                    <ul style="margin-top: 15px; opacity: 0.95;">
+                        <li>Bangalore only in Year 1</li>
+                        <li>Prove model thoroughly</li>
+                        <li>Expand Year 2+</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Enhanced vs Original - Year 1 Impact</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Original Plan</th>
+                        <th>Enhanced Plan</th>
+                        <th>Improvement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e7f3ff;">
+                        <td><strong>Net Revenue</strong></td>
+                        <td>₹25 Cr</td>
+                        <td>₹29.5 Cr</td>
+                        <td class="text-success font-bold">+18%</td>
+                    </tr>
+                    <tr style="background: #fff8e7;">
+                        <td><strong>Total Costs</strong></td>
+                        <td>₹67 Cr</td>
+                        <td>₹45.5 Cr</td>
+                        <td class="text-success font-bold">-32%</td>
+                    </tr>
+                    <tr style="background: #d1e7dd;">
+                        <td><strong>EBITDA</strong></td>
+                        <td><span class="text-danger">-₹42 Cr</span></td>
+                        <td><span class="text-danger">-₹16 Cr</span></td>
+                        <td class="text-success font-bold">62% better</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EBITDA Margin</strong></td>
+                        <td>-168%</td>
+                        <td>-54%</td>
+                        <td class="text-success font-bold">+114 pp</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAC</strong></td>
+                        <td>₹40,000</td>
+                        <td>₹25,000</td>
+                        <td class="text-success font-bold">-37.5%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LTV/CAC Ratio</strong></td>
+                        <td>6.3x</td>
+                        <td>12x</td>
+                        <td class="text-success font-bold">+90%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAC Payback</strong></td>
+                        <td>6 months</td>
+                        <td>1.3 months</td>
+                        <td class="text-success font-bold">-78%</td>
+                    </tr>
+                    <tr style="background: #cfe2ff;">
+                        <td><strong>Runway (₹50 Cr seed)</strong></td>
+                        <td>14 months</td>
+                        <td>31 months</td>
+                        <td class="text-success font-bold">+121%</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 class="mt-30">Funding Strategy (Enhanced Model)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Round</th>
+                        <th>Timing</th>
+                        <th>Amount</th>
+                        <th>Pre-Money Valuation</th>
+                        <th>Use of Funds</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e7f3ff;">
+                        <td><strong>Seed/Pre-Series A</strong></td>
+                        <td>Year 0 Q4</td>
+                        <td>₹35-50 Cr ($4.2-6M)</td>
+                        <td>₹120-150 Cr</td>
+                        <td>Platform MVP, hybrid caregiver model, Bangalore launch</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Series A</strong></td>
+                        <td>Year 1 Q4 / Year 2 Q1</td>
+                        <td>₹100-125 Cr ($12-15M)</td>
+                        <td>₹600-800 Cr</td>
+                        <td>3-4 city expansion, scale to 3,000-4,000 caregivers</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Series B</strong></td>
+                        <td>Year 2 Q4</td>
+                        <td>₹330-415 Cr ($40-50M)</td>
+                        <td>₹1,500-2,000 Cr</td>
+                        <td>10-city expansion, technology enhancement, brand building</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Series C/Pre-IPO</strong></td>
+                        <td>Year 4 Q2</td>
+                        <td>₹830+ Cr ($100M+)</td>
+                        <td>₹3,000-4,000 Cr</td>
+                        <td>20-30 city expansion, IPO preparation, strategic M&A</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>IPO</strong></td>
+                        <td>Year 5 Q2 (2030)</td>
+                        <td>₹1,000 Cr ($120M)</td>
+                        <td>₹5,500-7,000 Cr (post-money)</td>
+                        <td>Nationwide expansion, brand amplification, investor liquidity</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>5-Year Financial Projections (Enhanced VC Model)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Revenue</th>
+                        <th>EBITDA</th>
+                        <th>Margin</th>
+                        <th>Customers</th>
+                        <th>Caregivers</th>
+                        <th>Cities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e7f3ff;">
+                        <td><strong>Year 1</strong></td>
+                        <td>₹29.5 Cr</td>
+                        <td class="text-danger">-₹16 Cr</td>
+                        <td>-54%</td>
+                        <td>5,000</td>
+                        <td>450</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Year 2</strong></td>
+                        <td>₹113 Cr</td>
+                        <td class="text-danger">-₹15 Cr</td>
+                        <td>-13%</td>
+                        <td>15,000</td>
+                        <td>2,000</td>
+                        <td>4</td>
+                    </tr>
+                    <tr style="background: #d1e7dd;">
+                        <td><strong>Year 3</strong></td>
+                        <td>₹340 Cr</td>
+                        <td class="text-success">+₹17 Cr</td>
+                        <td>5%</td>
+                        <td>45,000</td>
+                        <td>6,000</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Year 4</strong></td>
+                        <td>₹851 Cr</td>
+                        <td class="text-success">₹128 Cr</td>
+                        <td>15%</td>
+                        <td>112,500</td>
+                        <td>15,000</td>
+                        <td>20</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>Year 5</strong></td>
+                        <td>₹1,701 Cr</td>
+                        <td class="text-success">₹340 Cr</td>
+                        <td>20%</td>
+                        <td>225,000</td>
+                        <td>30,000</td>
+                        <td>30+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- DECISION GUIDE -->
+        <section id="decision-guide">
+            <h2>🎯 Decision Guide: Which Model Is Right for You?</h2>
+            
+            <div class="decision-tree">
+                <h3 style="margin-top: 0;">Strategic Decision Framework</h3>
+                
+                <div class="decision-node">
+                    <h4 style="margin-top: 0; color: var(--primary);">Question 1: Can you raise ₹50+ Cr seed funding in next 3 months?</h4>
+                    <p><strong>YES →</strong> Continue to Question 2</p>
+                    <p><strong>NO →</strong> <span class="badge success">Bootstrap model is your only realistic option</span></p>
+                </div>
+                
+                <div class="decision-node">
+                    <h4 style="margin-top: 0; color: var(--primary);">Question 2: Can you handle ₹16-42 Cr loss in Year 1?</h4>
+                    <p><strong>YES →</strong> Continue to Question 3</p>
+                    <p><strong>NO →</strong> <span class="badge success">Bootstrap model recommended</span></p>
+                </div>
+                
+                <div class="decision-node">
+                    <h4 style="margin-top: 0; color: var(--primary);">Question 3: Do you NEED to be a unicorn (₹7,000+ Cr valuation)?</h4>
+                    <p><strong>YES →</strong> <span class="badge info">VC-funded model (enhanced)</span></p>
+                    <p><strong>NO →</strong> Continue to Question 4</p>
+                </div>
+                
+                <div class="decision-node">
+                    <h4 style="margin-top: 0; color: var(--primary);">Question 4: Do you have strong B2B sales skills?</h4>
+                    <p><strong>YES →</strong> <span class="badge success">Bootstrap model is perfect for you</span></p>
+                    <p><strong>NO →</strong> <span class="badge info">VC-funded model (need to hire sales team)</span></p>
+                </div>
+                
+                <div class="decision-node">
+                    <h4 style="margin-top: 0; color: var(--primary);">Question 5: Can you live on ₹50-75K/month for 2 years?</h4>
+                    <p><strong>YES →</strong> <span class="badge success">Bootstrap feasible</span></p>
+                    <p><strong>NO →</strong> <span class="badge info">Need VC salary</span></p>
+                </div>
+                
+                <div class="decision-node success">
+                    <h4 style="margin-top: 0; color: var(--success);">💡 Recommended: Hybrid Path</h4>
+                    <p><strong>Best of Both Worlds:</strong></p>
+                    <ul>
+                        <li><strong>Phase 1 (Year 1-2):</strong> Bootstrap with ₹25-50 lakh</li>
+                        <li><strong>Phase 2 (Year 3):</strong> Decide whether to raise capital</li>
+                        <li><strong>Result:</strong> Lowest risk, most optionality, highest expected value</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 class="mt-30">Choose VC-Funded Model If:</h3>
+            <div class="card" style="background: linear-gradient(135deg, var(--primary), #0052a3);">
+                <ul style="margin: 0; opacity: 0.95;">
+                    <li>✅ You want to build a unicorn/IPO company (₹7,000+ Cr valuation)</li>
+                    <li>✅ Speed is critical - must capture market before competitors</li>
+                    <li>✅ You're comfortable with high risk - can handle 2-3 years of losses</li>
+                    <li>✅ You have strong fundraising network - can raise ₹50-75 Cr seed</li>
+                    <li>✅ You're OK with dilution - willing to own 40-45% at exit</li>
+                    <li>✅ You want to hire top talent - need big salaries and equity pools</li>
+                    <li>✅ You're playing for massive outcome - ₹2,000-3,000 Cr+ founder payout</li>
+                </ul>
+            </div>
+            
+            <h3 class="mt-30">Choose Bootstrap Model If:</h3>
+            <div class="card" style="background: linear-gradient(135deg, var(--success), #218838);">
+                <ul style="margin: 0; opacity: 0.95;">
+                    <li>✅ You want profitability from Year 1 - can't stomach big losses</li>
+                    <li>✅ You want full control - no board, no investor pressure</li>
+                    <li>✅ You have limited capital - can't raise ₹50+ Cr easily</li>
+                    <li>✅ You prefer lower risk - profitable business with optionality</li>
+                    <li>✅ You value independence - build the business YOU want</li>
+                    <li>✅ You're OK with slower growth - 3x vs 10x annually</li>
+                    <li>✅ You want real liquidity - profitable business = dividends/sale anytime</li>
+                </ul>
+            </div>
+            
+            <h3 class="mt-30">Risk-Adjusted Decision Matrix</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Factor</th>
+                        <th>VC-Funded</th>
+                        <th>Bootstrap</th>
+                        <th>Hybrid</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Capital Required</strong></td>
+                        <td class="text-danger">₹50-75 Cr (High barrier)</td>
+                        <td class="text-success">₹25-50 lakh (Accessible)</td>
+                        <td class="text-success">₹25-50 lakh initially</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time to Profitability</strong></td>
+                        <td class="text-danger">Year 3 (36 months)</td>
+                        <td class="text-success">Month 4</td>
+                        <td class="text-success">Month 4</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Risk Level</strong></td>
+                        <td class="text-danger">High (60% failure rate)</td>
+                        <td class="text-success">Low (30-40% failure)</td>
+                        <td class="text-success">Low initially</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Founder Control</strong></td>
+                        <td class="text-danger">Limited (board governed)</td>
+                        <td class="text-success">100% control</td>
+                        <td class="text-success">100% until you choose</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Growth Speed</strong></td>
+                        <td class="text-success">Very Fast (10x YoY)</td>
+                        <td class="text-warning">Moderate (3-4x YoY)</td>
+                        <td class="text-success">Fast if you choose</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Exit Potential</strong></td>
+                        <td class="text-success">₹2,000-3,000 Cr (ceiling)</td>
+                        <td class="text-warning">₹240-480 Cr</td>
+                        <td class="text-success">₹640-1,275 Cr</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>Expected Value</strong></td>
+                        <td>₹330-630 Cr @ 15-20%</td>
+                        <td>₹168-336 Cr @ 60-70%</td>
+                        <td class="text-success">₹320-765 Cr @ 50-60%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- FINANCIAL PROJECTIONS -->
+        <section id="financials">
+            <h2>💰 Comprehensive Financial Projections</h2>
+            
+            <h3>Year-Over-Year Comparison: All Three Models</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">Year</th>
+                        <th colspan="2">Original VC Model</th>
+                        <th colspan="2">Enhanced VC Model</th>
+                        <th colspan="2">Bootstrap Model</th>
+                    </tr>
+                    <tr>
+                        <th>Revenue</th>
+                        <th>EBITDA</th>
+                        <th>Revenue</th>
+                        <th>EBITDA</th>
+                        <th>Revenue</th>
+                        <th>EBITDA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>₹25 Cr</td>
+                        <td class="text-danger">-₹42 Cr</td>
+                        <td>₹29.5 Cr</td>
+                        <td class="text-danger">-₹16 Cr</td>
+                        <td>₹3 Cr</td>
+                        <td class="text-success">+₹0.75 Cr</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>₹113 Cr</td>
+                        <td class="text-danger">-₹15 Cr</td>
+                        <td>₹113 Cr</td>
+                        <td class="text-danger">-₹15 Cr</td>
+                        <td>₹12 Cr</td>
+                        <td class="text-success">+₹2.6 Cr</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>₹340 Cr</td>
+                        <td class="text-success">+₹17 Cr</td>
+                        <td>₹340 Cr</td>
+                        <td class="text-success">+₹17 Cr</td>
+                        <td>₹30 Cr</td>
+                        <td class="text-success">+₹6 Cr</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>₹851 Cr</td>
+                        <td class="text-success">₹128 Cr</td>
+                        <td>₹851 Cr</td>
+                        <td class="text-success">₹128 Cr</td>
+                        <td>₹50 Cr</td>
+                        <td class="text-success">₹11 Cr</td>
+                    </tr>
+                    <tr style="font-weight: bold;">
+                        <td><strong>5</strong></td>
+                        <td>₹1,701 Cr</td>
+                        <td class="text-success">₹340 Cr</td>
+                        <td>₹1,701 Cr</td>
+                        <td class="text-success">₹340 Cr</td>
+                        <td>₹80 Cr</td>
+                        <td class="text-success">₹18 Cr</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 class="mt-30">Capital Efficiency Analysis</h3>
+            <div class="card-grid">
+                <div class="card" style="background: linear-gradient(135deg, #6c757d, #495057);">
+                    <h3>Original VC Model</h3>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Total Capital Raised:</strong> ₹1,295-1,875 Cr</p>
+                        <p><strong>Revenue per ₹ Raised:</strong> ₹1.31</p>
+                        <p><strong>Founder Dilution:</strong> 55-60%</p>
+                        <p><strong>Founder Value:</strong> ₹2,400-3,150 Cr (40-45%)</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, var(--primary), #0052a3);">
+                    <h3>Enhanced VC Model</h3>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Total Capital Raised:</strong> ₹1,295-1,590 Cr</p>
+                        <p><strong>Revenue per ₹ Raised:</strong> ₹1.31</p>
+                        <p><strong>Founder Dilution:</strong> 55-60%</p>
+                        <p><strong>Founder Value:</strong> ₹2,200-3,150 Cr (40-45%)</p>
+                    </div>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, var(--success), #218838);">
+                    <h3>Bootstrap Model</h3>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Total Capital Invested:</strong> ₹0.25-0.5 Cr</p>
+                        <p><strong>Revenue per ₹ Invested:</strong> ₹160-320</p>
+                        <p><strong>Founder Dilution:</strong> 0%</p>
+                        <p><strong>Founder Value:</strong> ₹240-480 Cr (100%)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="success-box mt-30">
+                <h4 style="margin-top: 0;">💡 Capital Efficiency Winner: Bootstrap Model</h4>
+                <p style="font-size: 1.1em;">The bootstrap model generates <strong>₹160-320 in revenue for every ₹1 invested</strong>, compared to ₹1.31 for VC models. This is 122-244x more capital efficient!</p>
+                <p style="margin-top: 15px;">While the VC model achieves higher absolute revenue, the bootstrap model creates more value per rupee of capital, with zero dilution and full founder control.</p>
+            </div>
+            
+            <h3 class="mt-30">Unit Economics Comparison (Steady State)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>VC Models</th>
+                        <th>Bootstrap Model</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Average Revenue per Customer/Month</strong></td>
+                        <td>₹63,000-66,000</td>
+                        <td>₹50,000-55,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Acquisition Cost (CAC)</strong></td>
+                        <td>₹25,000-40,000</td>
+                        <td>₹15,000-25,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Customer Lifetime Value (LTV)</strong></td>
+                        <td>₹3.0-3.4 lakh</td>
+                        <td>₹2.5-3.0 lakh</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LTV/CAC Ratio</strong></td>
+                        <td>8.5-12x</td>
+                        <td>10-20x</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAC Payback Period</strong></td>
+                        <td>1.3-6 months</td>
+                        <td>0.8-2 months</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contribution Margin</strong></td>
+                        <td>55-62%</td>
+                        <td>60-70%</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>Net Profit Margin (Steady State)</strong></td>
+                        <td>15-20%</td>
+                        <td>15-22%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- IMPLEMENTATION -->
+        <section id="implementation">
+            <h2>🚀 Implementation Roadmap</h2>
+            
+            <h3>Bootstrap Model: First 90 Days</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="border-left-color: var(--danger);">
+                    <h4>Days 1-30: Foundation & First Revenue</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                        <div>
+                            <strong>Setup:</strong>
+                            <ul>
+                                <li>Register company (₹15K)</li>
+                                <li>Basic website (₹25K)</li>
+                                <li>Business bank account</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>Sales:</strong>
+                            <ul>
+                                <li>Target 20 corporates</li>
+                                <li>Sign 1 corporate client</li>
+                                <li>Make 2 placements</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 15px; padding: 15px;">
+                        <strong>Target Revenue:</strong> ₹1,40,000 | <strong>Investment:</strong> ₹2,00,000 | <strong>Net:</strong> -₹60,000
+                    </div>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--warning);">
+                    <h4>Days 31-60: Scale Services</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                        <div>
+                            <strong>Operations:</strong>
+                            <ul>
+                                <li>Train second batch (10-12 caregivers)</li>
+                                <li>5 total placements</li>
+                                <li>3 corporate clients</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>Revenue Streams:</strong>
+                            <ul>
+                                <li>Placements: ₹1 lakh</li>
+                                <li>Corporate: ₹1.5 lakh</li>
+                                <li>Management fees: ₹20K</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 15px; padding: 15px;">
+                        <strong>Month 2 Revenue:</strong> ₹2.7 lakh | <strong>Costs:</strong> ₹2 lakh | <strong>Net:</strong> +₹70,000 ✅
+                    </div>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--success);">
+                    <h4>Days 61-90: Prove Model</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                        <div>
+                            <strong>Growth:</strong>
+                            <ul>
+                                <li>10 total placements</li>
+                                <li>5 corporate clients</li>
+                                <li>Run training batch for revenue</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>Planning:</strong>
+                            <ul>
+                                <li>Platform specification</li>
+                                <li>Hire freelance developers</li>
+                                <li>Month 6-9 platform build plan</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="success-box" style="margin-top: 15px; padding: 15px;">
+                        <strong>Month 3 Revenue:</strong> ₹5 lakh | <strong>Costs:</strong> ₹2.5 lakh | <strong>Net:</strong> +₹2.5 lakh ✅
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="mt-30">VC-Enhanced Model: First 90 Days</h3>
+            <div class="timeline">
+                <div class="timeline-item" style="border-left-color: var(--danger);">
+                    <h4>Month 1: Foundation Setup</h4>
+                    <ul>
+                        <li>Finalize leadership team (COO, CTO) - equity offers</li>
+                        <li>Initiate Series A fundraising conversations (target 10 VCs)</li>
+                        <li>Lease training center + office space (co-working initially)</li>
+                        <li>Launch caregiver recruitment campaign (target: 1,000 applications)</li>
+                        <li>Finalize MVP platform specification</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--warning);">
+                    <h4>Month 2: Training & Partnerships</h4>
+                    <ul>
+                        <li>Begin training Batch 1 (200 caregivers - hybrid model)</li>
+                        <li>Develop brand identity and marketing collateral</li>
+                        <li>Set up legal entities and compliance framework</li>
+                        <li>Negotiate B2B partnerships (target: 10 corporates signed)</li>
+                        <li>Secure insurance policies (liability, worker compensation)</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item" style="border-left-color: var(--success);">
+                    <h4>Month 3: Beta Launch</h4>
+                    <ul>
+                        <li>Complete caregiver training (60 payroll + 140 gig)</li>
+                        <li>Launch beta in Koramangala + Indiranagar (target: 200 customers)</li>
+                        <li>Close Seed funding (₹35-50 Cr)</li>
+                        <li>Hire support staff (20 FTE: operations, customer success, sales)</li>
+                        <li>Iterate on product based on beta feedback</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3 class="mt-30">Critical Success Factors</h3>
+            <div class="card-grid">
+                <div class="info-box">
+                    <h4 style="margin-top: 0;">For Bootstrap Model:</h4>
+                    <ul style="margin-top: 10px;">
+                        <li>✅ Must close 1 corporate in first 60 days</li>
+                        <li>✅ Founder must do B2B sales personally</li>
+                        <li>✅ Quality of first placements is critical</li>
+                        <li>✅ Referral program must work (30% target)</li>
+                        <li>✅ Stay ultra-lean on costs</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h4 style="margin-top: 0;">For VC-Enhanced Model:</h4>
+                    <ul style="margin-top: 10px;">
+                        <li>✅ Must raise ₹35-50 Cr by Month 3</li>
+                        <li>✅ Hybrid model execution discipline</li>
+                        <li>✅ Hit B2B targets (40% of revenue)</li>
+                        <li>✅ CAC must stay under ₹25,000</li>
+                        <li>✅ Platform MVP in 3 months max</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FINAL RECOMMENDATION -->
+        <section id="recommendation">
+            <h2>🎯 Final Recommendation: The Hybrid Path</h2>
+            
+            <div class="success-box" style="padding: 40px;">
+                <h3 style="margin-top: 0; font-size: 2em; color: var(--success);">Start Bootstrap, Keep All Options Open</h3>
+                
+                <p style="font-size: 1.2em; margin-top: 20px;">After analyzing three models in depth, the <strong>Hybrid Path</strong> (Bootstrap → Strategic Funding) offers the best risk-adjusted expected value for most founders.</p>
+                
+                <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 30px;">
+                    <h4 style="color: var(--primary); margin-top: 0;">Three-Phase Strategy:</h4>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: var(--dark);">📍 Phase 1 (Year 1-2): Bootstrap & Prove</h4>
+                        <ul style="color: var(--text);">
+                            <li><strong>Investment:</strong> ₹25-50 lakh (your own capital)</li>
+                            <li><strong>Goal:</strong> Reach ₹12 Cr revenue, ₹1.8 Cr profit, ₹2.6 Cr cash</li>
+                            <li><strong>Result:</strong> Proven business model, 100% ownership</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: var(--dark);">📍 Phase 2 (Year 3): Decision Point</h4>
+                        <p style="margin-bottom: 10px;"><strong>By Year 3, you have THREE options:</strong></p>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                            <strong>Option A: Continue Bootstrap</strong><br>
+                            → ₹30 Cr revenue, profitable, 100% owned<br>
+                            → ₹240 Cr+ value by Year 5
+                        </div>
+                        <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                            <strong>Option B: Raise Growth Capital</strong><br>
+                            → Raise ₹20-30 Cr at ₹100-150 Cr valuation<br>
+                            → Dilute only 15-20%<br>
+                            → ₹640-1,275 Cr value by Year 5-7
+                        </div>
+                        <div style="background: #d1e7dd; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                            <strong>Option C: Remain Profitable Forever</strong><br>
+                            → Take dividends, no exit needed<br>
+                            → Complete independence
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h4 style="color: var(--dark);">📍 Phase 3 (Year 4-7): Accelerate or Sustain</h4>
+                        <ul style="color: var(--text);">
+                            <li>If you raised in Year 3: Use capital to scale to 15-20 cities</li>
+                            <li>If you didn't raise: Continue profitable growth organically</li>
+                            <li>Either path leads to successful outcome</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h4 style="margin-top: 30px; font-size: 1.5em;">Why This Strategy Wins:</h4>
+                <div class="card-grid" style="margin-top: 20px;">
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid var(--success);">
+                        <strong style="color: var(--success);">1. Lowest Risk</strong>
+                        <p style="margin-top: 10px; color: var(--text);">Only invest ₹25-50 lakh initially. If model doesn't work, you lose lakhs not crores.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid var(--primary);">
+                        <strong style="color: var(--primary);">2. Most Optionality</strong>
+                        <p style="margin-top: 10px; color: var(--text);">Can always raise funding later. Can't un-raise if you start with VC.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid var(--warning);">
+                        <strong style="color: var(--warning);">3. Better Terms</strong>
+                        <p style="margin-top: 10px; color: var(--text);">Profitable business = leverage. Raise at ₹100-150 Cr valuation vs ₹150-200 Cr for same stage.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid var(--accent);">
+                        <strong style="color: var(--accent);">4. Proven Model</strong>
+                        <p style="margin-top: 10px; color: var(--text);">Investors love profitable businesses. Much easier to raise growth capital than survival capital.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid var(--success);">
+                        <strong style="color: var(--success);">5. Less Dilution</strong>
+                        <p style="margin-top: 10px; color: var(--text);">15-20% dilution in Year 3 vs 25-40% seed round. Keep 80-85% vs 40-45%.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; border-left: 4px solid var(--primary);">
+                        <strong style="color: var(--primary);">6. Fallback Option</strong>
+                        <p style="margin-top: 10px; color: var(--text);">If VC market crashes, you still have profitable business. Not dependent on funding.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="mt-30">Expected Outcomes by Path</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Outcome</th>
+                        <th>Pure VC</th>
+                        <th>Pure Bootstrap</th>
+                        <th>Hybrid (Recommended)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Best Case</strong></td>
+                        <td>₹2,200-3,150 Cr @ 10-15%</td>
+                        <td>₹240-480 Cr @ 60-70%</td>
+                        <td class="text-success font-bold">₹640-1,275 Cr @ 50-60%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Expected Value</strong></td>
+                        <td>₹330-630 Cr</td>
+                        <td>₹168-336 Cr</td>
+                        <td class="text-success font-bold">₹320-765 Cr</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Worst Case</strong></td>
+                        <td class="text-danger">₹0 (total loss)</td>
+                        <td>-₹25-50 lakh (limited loss)</td>
+                        <td class="text-success">-₹25-50 lakh or ₹240 Cr+ (profitable fallback)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time to Liquidity</strong></td>
+                        <td>5-7 years (all-or-nothing)</td>
+                        <td>1 year (dividends), 3+ (exit)</td>
+                        <td class="text-success">1 year (dividends), flexible exit</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Founder Stress</strong></td>
+                        <td class="text-danger">Very High</td>
+                        <td class="text-success">Low-Medium</td>
+                        <td class="text-success">Low initially, manageable later</td>
+                    </tr>
+                    <tr style="background: #d1e7dd; font-weight: bold;">
+                        <td><strong>Recommendation</strong></td>
+                        <td>Only if you can raise ₹50+ Cr easily</td>
+                        <td>Great for lifestyle business</td>
+                        <td class="text-success">BEST for most founders 🏆</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="info-box mt-30" style="border-left-color: var(--success); border-width: 5px;">
+                <h3 style="margin-top: 0; color: var(--success);">🚀 Next Steps to Get Started:</h3>
+                
+                <h4>This Week:</h4>
+                <ol style="font-size: 1.1em;">
+                    <li><strong>Make Decision:</strong> Which model aligns with your goals?</li>
+                    <li><strong>Validate Demand:</strong> Call 20 Bangalore companies, gauge interest in eldercare benefits</li>
+                    <li><strong>Assess Resources:</strong> Do you have ₹25-50 lakh? Can you go full-time?</li>
+                </ol>
+                
+                <h4 style="margin-top: 20px;">If Choosing Bootstrap (Recommended):</h4>
+                <ol style="font-size: 1.1em;">
+                    <li>Register company this week (₹15,000)</li>
+                    <li>Create target list of 100 Bangalore corporates</li>
+                    <li>Start caregiver recruitment (post on Naukri/Indeed)</li>
+                    <li>Follow 30-day launch plan exactly</li>
+                    <li>Target: First ₹1.4 lakh revenue by Day 30</li>
+                </ol>
+                
+                <h4 style="margin-top: 20px;">If Choosing VC-Enhanced:</h4>
+                <ol style="font-size: 1.1em;">
+                    <li>Create investor deck with enhanced model</li>
+                    <li>Identify 20 target VCs (focus on healthcare/marketplace investors)</li>
+                    <li>Leverage network for warm intros</li>
+                    <li>Target: ₹35-50 Cr seed closed in 3 months</li>
+                </ol>
+            </div>
+            
+            <div class="success-box mt-30" style="background: linear-gradient(135deg, #d1e7dd, #a3d9b1); padding: 40px; text-align: center;">
+                <h2 style="margin: 0; color: var(--dark); font-size: 2.5em;">The Best Businesses Are Built by Choice, Not Desperation</h2>
+                <p style="font-size: 1.3em; margin-top: 20px; color: var(--dark); opacity: 0.9;">Bootstrap gives you choice. Start there.</p>
+                <div style="margin-top: 30px; font-size: 1.5em;">
+                    <strong>Ready to build India's most trusted home care brand? 🚀</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.3em; font-weight: 700;">EzyHelpers - Complete Strategic Overview</p>
+            <p style="margin-top: 10px;">Three Paths to Building India's Most Trusted Home Care Brand</p>
+            <div style="margin-top: 25px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p><strong>Document Statistics:</strong></p>
+                <p>Pages: 100+ | Words: 65,000+ | Models Analyzed: 3 | Total Investment Required: ₹25 lakh - ₹75 Cr</p>
+                <p style="margin-top: 15px; opacity: 0.8;">Confidential Document - For Stakeholders Only</p>
+                <p style="margin-top: 5px; opacity: 0.8;">© 2025 EzyHelpers. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Active nav highlighting
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
